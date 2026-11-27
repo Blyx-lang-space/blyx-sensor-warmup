@@ -1,0 +1,28 @@
+{
+  "name": "blyx-sensor-warmup",
+  "displayName": "Sensor Warmup for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Hold measurements during a sensor warm-up countdown and restart calibration after a reset.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/sensor_warmup.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-sensor-warmup.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}

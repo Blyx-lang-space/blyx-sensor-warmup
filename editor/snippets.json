@@ -1,0 +1,27 @@
+{
+  "sensor_warmup_start": {
+    "prefix": "sensor_warmup_start",
+    "body": "sensor_warmup_start()",
+    "description": "Sensor Warmup \u00b7 Hold measurements during a sensor warm-up countdown and restart calibration after a reset."
+  },
+  "sensor_warmup_step": {
+    "prefix": "sensor_warmup_step",
+    "body": "sensor_warmup_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Sensor Warmup \u00b7 Hold measurements during a sensor warm-up countdown and restart calibration after a reset."
+  },
+  "sensor_warmup_command": {
+    "prefix": "sensor_warmup_command",
+    "body": "sensor_warmup_command(${1:snapshot})",
+    "description": "Sensor Warmup \u00b7 Hold measurements during a sensor warm-up countdown and restart calibration after a reset."
+  },
+  "sensor_warmup_replay": {
+    "prefix": "sensor_warmup_replay",
+    "body": "sensor_warmup_replay(${1:events}, ${2:values})",
+    "description": "Sensor Warmup \u00b7 Hold measurements during a sensor warm-up countdown and restart calibration after a reset."
+  },
+  "Import sensor_warmup": {
+    "prefix": "use_sensor_warmup",
+    "body": "use vendor::sensor_warmup::sensor_warmup;",
+    "description": "Import the installed Sensor Warmup module"
+  }
+}
