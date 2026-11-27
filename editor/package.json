@@ -2,7 +2,7 @@
   "name": "blyx-sensor-warmup",
   "displayName": "Sensor Warmup for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Hold measurements during a sensor warm-up countdown and restart calibration after a reset.",
   "license": "MIT",
   "engines": {
