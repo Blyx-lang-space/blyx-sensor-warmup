@@ -1,0 +1,53 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use sensor_warmup;
+
+pub fn sensor_warmup_verify_install() -> i64 {
+    let mut state = sensor_warmup_start();
+    state = sensor_warmup_step(state, "power", 2.0);
+    if (sensor_warmup_command(state)) != "discard_initial" { return 1; }
+    state = sensor_warmup_step(state, "sample", 33.0);
+    if (sensor_warmup_command(state)) != "discard_sample" { return 2; }
+    state = sensor_warmup_step(state, "sample", 35.0);
+    if (sensor_warmup_command(state)) != "signal_ready" { return 3; }
+    state = sensor_warmup_step(state, "sample", 36.0);
+    if (sensor_warmup_command(state)) != "store_sample" { return 4; }
+    if (len(sensor_warmup_step([], "bad", 0.0))) != 0 { return 5; }
+    if (sensor_warmup_command(sensor_warmup_step(sensor_warmup_start(), "unrecognized", 0.0))) != "reject" { return 6; }
+    if (len(sensor_warmup_replay(args_new(), [1]))) != 0 { return 7; }
+    let mut events = args_new();
+    events = args_push(events, "power");
+    events = args_push(events, "sample");
+    events = args_push(events, "sample");
+    events = args_push(events, "sample");
+    if (sensor_warmup_command(sensor_warmup_replay(events, [2, 33, 35, 36]))) != "store_sample" { return 8; }
+    let branch_0 = sensor_warmup_step([0, 0, 0], "power", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && sensor_warmup_command(branch_0) == "discard_initial") != true { return 9; }
+    let branch_1 = sensor_warmup_step([1, 2, 0], "sample", 0.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && sensor_warmup_command(branch_1) == "discard_sample") != true { return 10; }
+    let branch_2 = sensor_warmup_step([1, 1, 0], "sample", 0.0);
+    if (at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && sensor_warmup_command(branch_2) == "signal_ready") != true { return 11; }
+    let branch_3 = sensor_warmup_step([2, 0, 0], "sample", 0.0);
+    if (at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && sensor_warmup_command(branch_3) == "store_sample") != true { return 12; }
+    let branch_4 = sensor_warmup_step([2, 0, 0], "reset", 1.0);
+    if (at(branch_4, 0) == 1.0 && at(branch_4, 1) == 1.0 && sensor_warmup_command(branch_4) == "discard_initial") != true { return 13; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn sensor_warmup_check_name(code: i64) -> str {
+    if code == 1 { return "power 2.0: discard_initial"; }
+    if code == 2 { return "sample 33.0: discard_sample"; }
+    if code == 3 { return "sample 35.0: signal_ready"; }
+    if code == 4 { return "sample 36.0: store_sample"; }
+    if code == 5 { return "len(sensor_warmup_step([], \"bad\", 0.0))"; }
+    if code == 6 { return "sensor_warmup_command(sensor_warmup_step(sensor_warmup_start(), \"unrecognized\", 0.0))"; }
+    if code == 7 { return "len(sensor_warmup_replay(args_new(), [1]))"; }
+    if code == 8 { return "sensor_warmup_command(sensor_warmup_replay(events, [2, 33, 35, 36]))"; }
+    if code == 9 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && sensor_warmup_command(branch_0) == \"discard_initial\""; }
+    if code == 10 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && sensor_warmup_command(branch_1) == \"discard_sample\""; }
+    if code == 11 { return "at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && sensor_warmup_command(branch_2) == \"signal_ready\""; }
+    if code == 12 { return "at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && sensor_warmup_command(branch_3) == \"store_sample\""; }
+    if code == 13 { return "at(branch_4, 0) == 1.0 && at(branch_4, 1) == 1.0 && sensor_warmup_command(branch_4) == \"discard_initial\""; }
+    ""
+}

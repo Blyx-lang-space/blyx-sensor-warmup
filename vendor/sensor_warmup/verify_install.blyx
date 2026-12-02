@@ -1,0 +1,14 @@
+use std::cli;
+use std::text;
+use verification;
+
+fn main() {
+    let failed = sensor_warmup_verify_install();
+    if failed != 0 {
+        stderr_line("sensor_warmup: installation check failed");
+        stderr_line(int_text(failed));
+        stderr_line(sensor_warmup_check_name(failed));
+        process_exit(1);
+    }
+    println!("sensor_warmup: installation checks passed");
+}
