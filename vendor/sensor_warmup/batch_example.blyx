@@ -1,0 +1,13 @@
+use std::cli;
+use sensor_warmup;
+use batch;
+
+fn main() {
+    let first = sensor_warmup_replay_chunk(sensor_warmup_start(), args_push(args_push(args_new(), "power"), "unrecognized"), [2.0, 0]);
+    let checkpoint = sensor_warmup_resume(first);
+    let tail = sensor_warmup_replay_chunk(checkpoint, args_push(args_push(args_push(args_new(), "sample"), "sample"), "sample"), [33.0, 35.0, 36.0]);
+    println!("Accepted events before retry");
+    println!(at(first, 1));
+    println!(sensor_warmup_command(checkpoint));
+    println!(sensor_warmup_command(sensor_warmup_resume(tail)));
+}
