@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use sensor_warmup;
+
+fn main() {
+    let initial = sensor_warmup_cursor();
+    let first = sensor_warmup_replay_window(initial, 0, args_push(args_new(), "power"), [2.0]);
+    let remaining = args_push(args_push(args_push(args_push(args_new(), "power"), "sample"), "sample"), "sample");
+    let values = [2.0, 33.0, 35.0, 36.0];
+    let finished = sensor_warmup_replay_window(first, 0, remaining, values);
+    let repeated = sensor_warmup_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(sensor_warmup_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
